@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model User {
+  id String @id @defualt(uuid())
+  username String 
+}
+
+model RefreshToken {
+  id String @id @defualt(uuid())
+  token String @unique
+  user User
+  userId String @unique
+}
